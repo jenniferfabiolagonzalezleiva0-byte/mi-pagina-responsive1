@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snoopy World - Edición Profesional y Moderna</title>
+    <style>
+        /* ==========================================
+           RESET BÁSICO Y CONFIGURACIÓN GENERAL
+           ========================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: #1e293b;
+            line-height: 1.6;
+            /* Se cambió el fondo a un tono neutro elegante y limpio */
+            background-color: #f4f6f9; 
+        }
+
+        /* Contenedor principal para centrar contenido */
+        .contenedor {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .contenedor {
+                padding: 0 2.5rem;
+            }
+        }
+
+        /* ==========================================
+           CABECERA Y MENÚ HAMBURGUESA (Sin JavaScript)
+           ========================================== */
+        .cabecera {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            /* Nueva paleta: Borde superior en verde esmeralda profesional */
+            border-bottom: 3px solid #059669; 
+            padding: 1.2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(5, 150, 105, 0.08);
+        }
+
+        .cabecera-interior {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 900;
+            color: #047857; /* Verde esmeralda oscuro para identidad corporativa */
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Ocultar el checkbox */
+        .toggle-menu-input {
+            display: none;
+        }
+
+        /* Construir el icono hamburguesa con tres líneas (span) */
+        .hamburguesa {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 32px;
+            height: 24px;
+            cursor: pointer;
+            z-index: 102;
+            padding: 2px;
+        }
+
+        .hamburguesa span {
+            display: block;
+            width: 100%;
+            height: 3.5px;
+            background: #059669; /* Color verde esmeralda para las líneas */
+            border-radius: 10px;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        /* Ocultar inicialmente el menú en móvil */
+        .nav {
+            display: none;
+            flex-direction: column;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: #ffffff;
+            border-bottom: 4px solid #059669;
+            padding: 1.5rem;
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.1);
+            gap: 0.75rem;
+            border-radius: 0 0 24px 24px;
+        }
+
+        .nav a {
+            padding: 0.85rem 1.2rem;
+            text-decoration: none;
+            color: #334155;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            transition: all 0.25s ease;
+        }
+
+        .nav a:hover {
+            background: #ecfdf5; /* Verde claro sutil al hacer hover */
+            color: #047857;
+            transform: translateX(6px);
+        }
+
+        /* Implementar un submenú responsive sin utilizar JavaScript */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            flex-direction: column;
+            padding-left: 1.2rem;
+            gap: 0.3rem;
+            margin-top: 0.4rem;
+            border-left: 3px solid #a7f3d0;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: flex;
+        }
+
+        /* Mostrar menú al activar el checkbox oculto */
+        .toggle-menu-input:checked ~ .nav {
+            display: flex;
+        }
+
+        /* Animación al desplegar el menú (Conversión en "X" y cambio de color dinámico a ámbar) */
+        .toggle-menu-input:checked ~ .hamburguesa span:nth-child(1) {
+            transform: translateY(10px) rotate(45deg);
+            background: #d97706; 
+        }
+
+        .toggle-menu-input:checked ~ .hamburguesa span:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+
+        .toggle-menu-input:checked ~ .hamburguesa span:nth-child(3) {
+            transform: translateY(-10px) rotate(-45deg);
+            background: #d97706; 
+        }
+
+        /* Mantener el menú visible en escritorio */
+        @media (min-width: 768px) {
+            .hamburguesa {
+                display: none;
+            }
+
+            .nav {
+                display: flex !important;
+                position: static;
+                flex-direction: row;
+                width: auto;
+                background: transparent;
+                border: none;
+                padding: 0;
+                box-shadow: none;
+                align-items: center;
+                gap: 0.75rem;
+                border-radius: 0;
+            }
+
+            .nav a:hover {
+                transform: translateY(-2px);
+                background: #ecfdf5;
+            }
+
+            .dropdown-content {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                background: #ffffff;
+                border: 2px solid #a7f3d0;
+                border-radius: 16px;
+                min-width: 190px;
+                padding: 0.75rem 0;
+                box-shadow: 0 15px 30px rgba(5, 150, 105, 0.1);
+                margin-top: 0.5rem;
+            }
+
+            .dropdown-content a {
+                padding: 0.6rem 1.2rem;
+                color: #334155;
+            }
+
+            .dropdown-content a:hover {
+                background: #ecfdf5;
+                color: #047857;
+                transform: none;
+                padding-left: 1.5rem;
+            }
+        }
+
+        /* ==========================================
+           SECCIÓN HERO (Presentación Principal)
+           ========================================== */
+        .hero {
+            /* Nuevo degradado profesional con tonos verde esmeralda y azul profundo */
+            background: linear-gradient(135deg, #065f46 0%, #059669 50%, #2563eb 100%);
+            color: #fff;
+            text-align: center;
+            padding: clamp(4.5rem, 11vw, 8rem) 1.5rem;
+            position: relative;
+            border-bottom: 6px solid #fbbf24;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 5.5vw, 4rem);
+            line-height: 1.15;
+            margin-bottom: 1.25rem;
+            font-weight: 900;
+            text-shadow: 2px 3px 0px rgba(0, 0, 0, 0.25);
+        }
+
+        .hero p {
+            font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+            opacity: 0.95;
+            max-width: 650px;
+            margin: 0 auto 2.5rem;
+            font-weight: 500;
+        }
+
+        .btn-hero {
+            display: inline-block;
+            background: #fbbf24; /* Botón llamativo en tono ámbar dorado */
+            color: #1e293b;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 800;
+            text-decoration: none;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .btn-hero:hover {
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            background: #f59e0b;
+            color: #ffffff;
+        }
+
+        /* ==========================================
+           SECCIÓN DE TARJETAS / CONTENIDO AMPLIADO
+           ========================================== */
+        .seccion {
+            padding: clamp(3.5rem, 7vw, 6.5rem) 0;
+        }
+
+        .seccion-titulo {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .seccion-titulo h2 {
+            font-size: clamp(2rem, 3.5vw, 2.75rem);
+            margin-bottom: 0.75rem;
+            color: #1e293b;
+            font-weight: 900;
+        }
+
+        .seccion-titulo p {
+            color: #64748b;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 640px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .tarjeta {
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 2.25rem;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(5, 150, 105, 0.15);
+            border-color: #059669;
+            background: #ffffff;
+        }
+
+        .tarjeta-icono {
+            font-size: 2.5rem;
+            margin-bottom: 1.25rem;
+            background: #ecfdf5; /* Fondo verde suave para los iconos de tarjeta */
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 18px;
+        }
+
+        .tarjeta h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+            color: #047857; /* Títulos de tarjeta en verde esmeralda profesional */
+            font-weight: 800;
+        }
+
+        .tarjeta p {
+            color: #475569;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* ==========================================
+           NUEVOS APARTADOS (Estadísticas y Testimonios)
+           ========================================== */
+        .seccion-estadisticas {
+            background: #ffffff;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 4rem 0;
+            margin: 2rem 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .stat-item h4 {
+            font-size: 2.5rem;
+            color: #059669;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            color: #64748b;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        /* ==========================================
+           PIE DE PÁGINA (FOOTER)
+           ========================================== */
+        .pie {
+            background: #064e3b; /* Fondo verde bosque oscuro y elegante */
+            color: #a7f3d0;
+            text-align: center;
+            padding: 3rem 1.5rem;
+            font-size: 0.95rem;
+            border-top: 4px solid #34d399;
+        }
+
+        .pie a {
+            color: #fde047;
+            text-decoration: none;
+            font-weight: 700;
+            transition: color 0.2s ease;
+        }
+
+        .pie a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CABECERA: Estructura HTML con Checkbox, Hamburguesa y Menú -->
+    <header class="cabecera">
+        <div class="contenedor cabecera-interior">
+            <a href="/" class="logo">🐶 SnoopyWorld</a>
+            
+            <!-- Checkbox oculto para la interactividad del menú sin JavaScript -->
+            <input type="checkbox" id="toggle-menu" class="toggle-menu-input">
+            
+            <!-- Botón hamburguesa con tres líneas (span) y animación -->
+            <label for="toggle-menu" class="hamburguesa" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+
+            <!-- Menú de navegación responsive con submenú y nuevas opciones -->
+            <nav class="nav">
+                <a href="#">Inicio</a>
+                <a href="#">Peanuts</a>
+                
+                <!-- Submenú responsive sin JavaScript -->
+                <div class="dropdown">
+                    <a href="#">Personajes ▾</a>
+                    <div class="dropdown-content">
+                        <a href="#">Charlie Brown</a>
+                        <a href="#">Woodstock</a>
+                        <a href="#">Lucy</a>
+                        <a href="#">Snoopy</a>
+                    </div>
+                </div>
+
+                <a href="#">Galería</a>
+                <a href="#">Historietas</a>
+                <a href="#">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- SECCIÓN HERO -->
+        <section class="hero">
+            <h1>El Universo Mágico de Snoopy</h1>
+            <p>Explora un contenido mucho más completo y detallado sobre las entrañables aventuras de la pandilla Peanuts, desarrollado con un diseño profesional, creativo y responsivo.</p>
+            <a href="#" class="btn-hero">¡Comenzar recorrido!</a>
+        </section>
+
+        <!-- NUEVO APARTADO: Estadísticas de la Comunidad -->
+        <section class="seccion-estadisticas">
+            <div class="contenedor">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <h4>18,000+</h4>
+                        <p>Tiras Cómicas</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>75 Años</h4>
+                        <p>De Trayectoria</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>50+</h4>
+                        <p>Países Alcanzados</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>100%</h4>
+                        <p>Diversión Sana</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE TARJETAS / CONTENIDO AMPLIADO -->
+        <section class="seccion">
+            <div class="contenedor">
+                <div class="seccion-titulo">
+                    <h2>Secciones y Contenido Ampliado</h2>
+                    <p>Descubre todo acerca del mundo de Charles Schulz y sus carismáticos personajes</p>
+                </div>
+                <div class="grid">
+                    <article class="tarjeta">
+                        <div class="tarjeta-icono">🐾</div>
+                        <h3>La Casita Roja</h3>
+                        <p>El icónico hogar de Snoopy ubicado en la cima de su casita, donde pasa incontables horas redactando novelas épicas y meditando.</p>
+                    </article>
+                    <article class="tarjeta">
+                        <div class="tarjeta-icono">🐦</div>
+                        <h3>Woodstock y Amigos</h3>
+                        <p>El fiel amigo emplumado y su parvada de pajaritos amarillos que acompañan a Snoopy en cada una de sus divertidas ocurrencias cotidianas.</p>
+                    </article>
+                    <article class="tarjeta">
+                        <div class="tarjeta-icono">⚾</div>
+                        <h3>El Equipo de Béisbol</h3>
+                        <p>Las célebres, recurrentes y casi siempre desastrosas tardes de partidos de béisbol organizadas y sufridas por el buen Charlie Brown.</p>
+                    </article>
+                    <article class="tarjeta">
+                        <div class="tarjeta-icono">✈️</div>
+                        <h3>El As de la Aviación</h3>
+                        <p>Imaginando grandes combates aéreos y heroicas batallas contra el temido Barón Rojo desde la comodidad del techo de su casita.</p>
+                    </article>
+                    <article class="tarjeta">
+                        <div class="tarjeta-icono">💬</div>
+                        <h3>Filosofía y Tiras Cómicas</h3>
+                        <p>Historias llenas de un humor inocente, ternura inigualable y profundas reflexiones filosóficas sobre la vida diaria y la amistad.</p>
+                    </article>
+                    <article class="tarjeta">
+                        <div class="tarjeta-icono">🎨</div>
+                        <h3>El Legado de Schulz</h3>
+                        <p>Una mirada cercana al impacto cultural histórico creado por Charles M. Schulz, inmortalizado a través de generaciones enteras.</p>
+                    </article>
+                    <article class="tarjeta">
+                        <div class="tarjeta-icono">🎹</div>
+                        <h3>El Piano de Schroeder</h3>
+                        <p>La pasión inquebrantable de Schroeder por la música clásica y el piano de juguete, ignorando por completo los intentos de Lucy.</p>
+                    </article>
+                    <article class="tarjeta">
+                        <div class="tarjeta-icono">🍂</div>
+                        <h3>La Gran Calabaza</h3>
+                        <p>Las entrañables y pacientes esperas de Linus en el trigal cada noche de Halloween en busca de la mítica Gran Calabaza.</p>
+                    </article>
+                    <article class="tarjeta">
+                        <div class="tarjeta-icono">⭐</div>
+                        <h3>Club de Fans Oficial</h3>
+                        <p>Únete a nuestra comunidad para compartir los mejores momentos, coleccionables y arte clásico de la entrañable pandilla Peanuts.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="pie">
+        <p>&copy; 2026 SnoopyWorld. Creado con HTML y CSS puro. <a href="#">Política de privacidad</a></p>
+    </footer>
+
+</body>
+</html>
